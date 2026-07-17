@@ -1,8 +1,9 @@
-const Cart = require('../models/cart');
+const cartService = require('../services/cartService');
 
-const getCarts = async (req, res, next) => {
+const createCart = async (req, res, next) => {
   try {
-    res.status(200).json({ message: 'Get all carts - implementation pending' });
+    const cart = await cartService.createCart(req.body);
+    res.status(201).json({ success: true, data: cart });
   } catch (error) {
     next(error);
   }
@@ -10,40 +11,24 @@ const getCarts = async (req, res, next) => {
 
 const getCartById = async (req, res, next) => {
   try {
-    res.status(200).json({ message: 'Get cart by ID - implementation pending' });
+    const cart = await cartService.getCartById(req.params.id);
+    res.status(200).json({ success: true, data: cart });
   } catch (error) {
     next(error);
   }
 };
 
-const createCart = async (req, res, next) => {
+const addItemToCart = async (req, res, next) => {
   try {
-    res.status(201).json({ message: 'Create cart - implementation pending' });
-  } catch (error) {
-    next(error);
-  }
-};
-
-const updateCart = async (req, res, next) => {
-  try {
-    res.status(200).json({ message: 'Update cart - implementation pending' });
-  } catch (error) {
-    next(error);
-  }
-};
-
-const deleteCart = async (req, res, next) => {
-  try {
-    res.status(200).json({ message: 'Delete cart - implementation pending' });
+    const cart = await cartService.addItemToCart(req.params.id, req.body);
+    res.status(200).json({ success: true, data: cart });
   } catch (error) {
     next(error);
   }
 };
 
 module.exports = {
-  getCarts,
-  getCartById,
   createCart,
-  updateCart,
-  deleteCart,
+  getCartById,
+  addItemToCart,
 };
